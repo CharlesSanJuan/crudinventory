@@ -5,15 +5,15 @@ class Admin_model extends CI_Model {
     }
 
     public function login($username, $password) {
-        $this->db->where('username', $username);
+        $this->db->where('admin_username', $username);
         $query = $this->db->get('admin');
         if ($query->num_rows() == 1) {
             $admin = $query->row();
-            // Use password_verify if you hash passwords
-            if ($admin->password === $password) {
+            if (password_verify($password, $admin->password)) {
                 return $admin;
             }
         }
         return false;
     }
+
 }

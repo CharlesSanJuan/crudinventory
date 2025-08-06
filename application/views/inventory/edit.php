@@ -1,14 +1,10 @@
-<?php $this->load->view('templates/header'); ?>
+<link href="https://bootswatch.com/5/litera/bootstrap.min.css" rel="stylesheet">
 <div class="container mt-4">
     <h2>Edit Product</h2>
     <form method="post">
         <div class="mb-3">
             <label class="form-label">Product Name</label>
             <input type="text" name="product_name" class="form-control" value="<?php echo $product['product_name']; ?>" required>
-        </div>
-        <div class="mb-3">
-            <label class="form-label">Quantity</label>
-            <input type="number" name="quantity" class="form-control" value="<?php echo $product['quantity']; ?>" required>
         </div>
         <div class="mb-3">
             <label class="form-label">Price</label>
@@ -18,6 +14,11 @@
             <label class="form-label">Min Threshold</label>
             <input type="number" name="min_threshold" class="form-control" value="<?php echo $product['min_threshold']; ?>" required>
         </div>
+        <div class="mb-3">
+            <label class="form-label">Product Image</label>
+            <input type="file" name="image" class="form-control">
+        </div>
+        
         <button type="submit" class="btn btn-primary">Update</button>
         <a href="<?php echo site_url('inventory'); ?>" class="btn btn-secondary">Cancel</a>
     </form>

@@ -49,16 +49,29 @@ defined('BASEPATH') OR exit('No direct script access allowed');
 | Examples:	my-controller/index	-> my_controller/index
 |		my-controller/my-method	-> my_controller/my_method
 */
-$route['default_controller'] = 'pages';
+$route['default_controller'] = 'pages/home';
 $route['404_override'] = '';
 $route['translate_uri_dashes'] = FALSE;
 
-// Custom routes for inventory CRUD
+// ADMIN INVENTORY
 $route['inventory'] = 'inventory/index';
 $route['inventory/add'] = 'inventory/add';
 $route['inventory/edit/(:num)'] = 'inventory/edit/$1';
 $route['inventory/delete/(:num)'] = 'inventory/delete/$1';
 
-// Admin login/logout
-$route['admin/login'] = 'admin/login';
-$route['admin/logout'] = 'admin/logout';
+// ADMIN login/logout
+$route['auth/login'] = 'auth/login';
+$route['auth/signup'] = 'auth/signup';
+$route['auth/logout'] = 'auth/logout';
+// $route['auth/admin_signup'] = 'auth/admin_signup';
+
+
+// CUSTOMER home
+$route['home'] = 'pages/home';
+$route['shop'] = 'pages/shop';
+$route['profile'] = 'pages/profile';
+
+// CHECK OUT
+$route['checkout'] = 'pages/checkout';
+
+
